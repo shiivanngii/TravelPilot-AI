@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database & user data
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Logs & temp
+logs/
+*.log
+npm-debug.log*
+tmp/
+temp/
+.DS_Store
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/

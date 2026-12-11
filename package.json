@@ -1,0 +1,36 @@
+{
+  "name": "travelpilot-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TravelPilot AI — An Intelligent MCP-Powered Travel Agent",
+  "type": "module",
+  "workspaces": [
+    "mcp-app",
+    "mcp-server",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "build:mcp": "npm --workspace=mcp-app run build && npm --workspace=mcp-server run build",
+    "build": "npm --workspace=mcp-app run build && npm --workspace=mcp-server run build && npm --workspace=backend run build && npm --workspace=frontend run build",
+    "dev": "npm run build:mcp && concurrently -n backend,frontend -c blue,green \"npm --workspace=backend run dev\" \"npm --workspace=frontend run dev\"",
+    "start": "node backend/dist/server.js",
+    "mcp:server": "node mcp-server/dist/index.js",
+    "inspector": "npm run build:mcp && npx @modelcontextprotocol/inspector node mcp-server/dist/index.js",
+    "test": "vitest run",
+    "test:inspector": "npm run build:mcp && node scripts/test-inspector.mjs",
+    "test:e2e": "playwright test",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "2.19.0",
+    "@playwright/test": "^1.52.0",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.1.2",
+    "supertest": "^7.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
