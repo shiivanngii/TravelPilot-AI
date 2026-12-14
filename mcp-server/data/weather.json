@@ -1,0 +1,130 @@
+{
+  "profiles": [
+    {
+      "destinationId": 1260607,
+      "name": "Panjim (Goa)",
+      "latitude": 15.49574,
+      "longitude": 73.82624,
+      "timezone": "Asia/Kolkata",
+      "pattern": [
+        { "minTempC": 23.5, "maxTempC": 32.1, "rainProbabilityPercent": 10, "weatherCode": 0, "windSpeedMaxKmh": 12.4 },
+        { "minTempC": 24.0, "maxTempC": 31.4, "rainProbabilityPercent": 20, "weatherCode": 2, "windSpeedMaxKmh": 14.8 },
+        { "minTempC": 23.8, "maxTempC": 30.2, "rainProbabilityPercent": 45, "weatherCode": 3, "windSpeedMaxKmh": 16.2 },
+        { "minTempC": 24.2, "maxTempC": 31.8, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 11.9 }
+      ]
+    },
+    {
+      "destinationId": 1269515,
+      "name": "Jaipur",
+      "latitude": 26.91962,
+      "longitude": 75.78781,
+      "timezone": "Asia/Kolkata",
+      "pattern": [
+        { "minTempC": 12.5, "maxTempC": 25.8, "rainProbabilityPercent": 5, "weatherCode": 0, "windSpeedMaxKmh": 9.5 },
+        { "minTempC": 13.1, "maxTempC": 26.2, "rainProbabilityPercent": 5, "weatherCode": 1, "windSpeedMaxKmh": 10.2 },
+        { "minTempC": 11.8, "maxTempC": 24.9, "rainProbabilityPercent": 10, "weatherCode": 2, "windSpeedMaxKmh": 11.4 }
+      ]
+    },
+    {
+      "destinationId": 1263968,
+      "name": "Manali",
+      "latitude": 32.2396,
+      "longitude": 77.1887,
+      "timezone": "Asia/Kolkata",
+      "pattern": [
+        { "minTempC": -1.5, "maxTempC": 10.2, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 12.0 },
+        { "minTempC": -2.0, "maxTempC": 8.4, "rainProbabilityPercent": 60, "weatherCode": 71, "windSpeedMaxKmh": 18.5 },
+        { "minTempC": -0.8, "maxTempC": 11.1, "rainProbabilityPercent": 10, "weatherCode": 0, "windSpeedMaxKmh": 10.4 }
+      ]
+    },
+    {
+      "destinationId": 1850147,
+      "name": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.69171,
+      "timezone": "Asia/Tokyo",
+      "pattern": [
+        { "minTempC": 5.3, "maxTempC": 12.6, "rainProbabilityPercent": 55, "weatherCode": 51, "windSpeedMaxKmh": 15.2 },
+        { "minTempC": 7.0, "maxTempC": 14.3, "rainProbabilityPercent": 35, "weatherCode": 53, "windSpeedMaxKmh": 13.1 },
+        { "minTempC": 5.2, "maxTempC": 10.4, "rainProbabilityPercent": 20, "weatherCode": 3, "windSpeedMaxKmh": 11.8 }
+      ]
+    },
+    {
+      "destinationId": 1857910,
+      "name": "Kyoto",
+      "latitude": 35.02107,
+      "longitude": 135.75385,
+      "timezone": "Asia/Tokyo",
+      "pattern": [
+        { "minTempC": 4.8, "maxTempC": 12.9, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 10.5 },
+        { "minTempC": 5.5, "maxTempC": 13.4, "rainProbabilityPercent": 25, "weatherCode": 2, "windSpeedMaxKmh": 11.2 },
+        { "minTempC": 4.2, "maxTempC": 11.0, "rainProbabilityPercent": 60, "weatherCode": 61, "windSpeedMaxKmh": 16.4 }
+      ]
+    },
+    {
+      "destinationId": 2988507,
+      "name": "Paris",
+      "latitude": 48.85341,
+      "longitude": 2.3488,
+      "timezone": "Europe/Paris",
+      "pattern": [
+        { "minTempC": 4.1, "maxTempC": 9.8, "rainProbabilityPercent": 25, "weatherCode": 2, "windSpeedMaxKmh": 16.0 },
+        { "minTempC": 3.8, "maxTempC": 8.9, "rainProbabilityPercent": 65, "weatherCode": 61, "windSpeedMaxKmh": 21.3 },
+        { "minTempC": 5.0, "maxTempC": 10.6, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 14.2 }
+      ]
+    },
+    {
+      "destinationId": 2643743,
+      "name": "London",
+      "latitude": 51.50853,
+      "longitude": -0.12574,
+      "timezone": "Europe/London",
+      "pattern": [
+        { "minTempC": 4.5, "maxTempC": 9.4, "rainProbabilityPercent": 45, "weatherCode": 3, "windSpeedMaxKmh": 18.0 },
+        { "minTempC": 5.2, "maxTempC": 10.1, "rainProbabilityPercent": 70, "weatherCode": 61, "windSpeedMaxKmh": 22.5 },
+        { "minTempC": 3.9, "maxTempC": 8.8, "rainProbabilityPercent": 20, "weatherCode": 2, "windSpeedMaxKmh": 15.1 }
+      ]
+    },
+    {
+      "destinationId": 5128581,
+      "name": "New York",
+      "latitude": 40.71427,
+      "longitude": -74.00597,
+      "timezone": "America/New_York",
+      "pattern": [
+        { "minTempC": 1.2, "maxTempC": 7.8, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 17.4 },
+        { "minTempC": 2.0, "maxTempC": 8.5, "rainProbabilityPercent": 30, "weatherCode": 2, "windSpeedMaxKmh": 19.0 },
+        { "minTempC": 0.4, "maxTempC": 6.1, "rainProbabilityPercent": 55, "weatherCode": 61, "windSpeedMaxKmh": 24.2 }
+      ]
+    },
+    {
+      "destinationId": 292223,
+      "name": "Dubai",
+      "latitude": 25.07725,
+      "longitude": 55.30927,
+      "timezone": "Asia/Dubai",
+      "pattern": [
+        { "minTempC": 18.2, "maxTempC": 26.5, "rainProbabilityPercent": 0, "weatherCode": 0, "windSpeedMaxKmh": 13.0 },
+        { "minTempC": 18.8, "maxTempC": 27.1, "rainProbabilityPercent": 5, "weatherCode": 1, "windSpeedMaxKmh": 14.5 },
+        { "minTempC": 17.9, "maxTempC": 25.9, "rainProbabilityPercent": 5, "weatherCode": 0, "windSpeedMaxKmh": 12.2 }
+      ]
+    },
+    {
+      "destinationId": 1645528,
+      "name": "Denpasar (Bali)",
+      "latitude": -8.65,
+      "longitude": 115.21667,
+      "timezone": "Asia/Makassar",
+      "pattern": [
+        { "minTempC": 24.8, "maxTempC": 31.2, "rainProbabilityPercent": 35, "weatherCode": 2, "windSpeedMaxKmh": 14.0 },
+        { "minTempC": 24.5, "maxTempC": 30.4, "rainProbabilityPercent": 65, "weatherCode": 80, "windSpeedMaxKmh": 17.6 },
+        { "minTempC": 25.0, "maxTempC": 31.8, "rainProbabilityPercent": 20, "weatherCode": 1, "windSpeedMaxKmh": 12.8 }
+      ]
+    }
+  ],
+  "defaultPattern": [
+    { "minTempC": 15.0, "maxTempC": 24.0, "rainProbabilityPercent": 15, "weatherCode": 1, "windSpeedMaxKmh": 12.0 },
+    { "minTempC": 16.0, "maxTempC": 25.0, "rainProbabilityPercent": 25, "weatherCode": 2, "windSpeedMaxKmh": 14.0 },
+    { "minTempC": 14.5, "maxTempC": 22.5, "rainProbabilityPercent": 55, "weatherCode": 61, "windSpeedMaxKmh": 18.0 }
+  ]
+}

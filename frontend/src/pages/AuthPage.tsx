@@ -34,7 +34,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onAuthenticated }) => {
           </div>
           <div>
             <h1 className="text-xl font-bold text-white">TravelPilot AI</h1>
-            <p className="text-xs text-slate-400">MCP-Powered Intelligent Travel Agent</p>
+            <p className="text-xs text-slate-400">Intelligent Travel Planning Assistant</p>
           </div>
         </div>
 

@@ -4,8 +4,8 @@ import {
   Bot,
   Calendar,
   Compass,
+  ExternalLink,
   Home,
-  Info,
   LogOut,
   Menu,
   Terminal,
@@ -18,19 +18,15 @@ import { AuthPage } from './pages/AuthPage';
 import { HomePage } from './pages/HomePage';
 import { ChatPage } from './pages/ChatPage';
 import { PlannerPage } from './pages/PlannerPage';
-import { McpDashboardPage } from './pages/McpDashboardPage';
 import { SavedTripsPage } from './pages/SavedTripsPage';
-import { AboutPage } from './pages/AboutPage';
 
-type TabKey = 'home' | 'chat' | 'planner' | 'mcp' | 'saved' | 'about';
+type TabKey = 'home' | 'chat' | 'planner' | 'saved';
 
 const NAV_ITEMS: Array<{ key: TabKey; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { key: 'home', label: 'Home Dashboard', icon: Home },
   { key: 'chat', label: 'AI Travel Chat', icon: Bot },
   { key: 'planner', label: 'Trip Planner', icon: Calendar },
-  { key: 'mcp', label: 'MCP Developer', icon: Terminal },
   { key: 'saved', label: 'Saved Trips', icon: Bookmark },
-  { key: 'about', label: 'About Project', icon: Info },
 ];
 
 export function App() {
@@ -41,6 +37,23 @@ export function App() {
   const [mcpStatus, setMcpStatus] = useState<McpStatusPayload | null>(null);
   const [savedTrips, setSavedTrips] = useState<SavedTrip[]>([]);
   const [quickPrompt, setQuickPrompt] = useState<string | null>(null);
+  const [launchingInspector, setLaunchingInspector] = useState(false);
+  const [inspectorUrl, setInspectorUrl] = useState<string | null>(null);
+  const [inspectorError, setInspectorError] = useState<string | null>(null);
+
+  const handleOpenInspector = async () => {
+    setLaunchingInspector(true);
+    setInspectorError(null);
+    try {
+      const res = await api.launchInspector();
+      setInspectorUrl(res.url);
+      window.open(res.url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      setInspectorError(err instanceof Error ? err.message : 'Failed to start MCP Inspector');
+    } finally {
+      setLaunchingInspector(false);
+    }
+  };
 
   const refreshData = useCallback(async () => {
     try {
@@ -103,7 +116,7 @@ export function App() {
             </div>
             <div>
               <div className="font-bold text-sm text-white">TravelPilot AI</div>
-              <div className="text-[11px] text-emerald-400">MCP Travel Agent</div>
+              <div className="text-[11px] text-emerald-400">AI Travel Assistant</div>
             </div>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="md:hidden text-slate-400">
@@ -132,6 +145,33 @@ export function App() {
               </button>
             );
           })}
+
+          <div className="pt-3 mt-3 border-t border-slate-800/80 space-y-2">
+            <button
+              onClick={handleOpenInspector}
+              disabled={launchingInspector}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium bg-sky-500/10 text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 transition cursor-pointer disabled:opacity-60"
+            >
+              <span className="flex items-center gap-3">
+                <Terminal className="w-4 h-4" />
+                <span>{launchingInspector ? 'Starting Inspector...' : 'Open MCP Inspector'}</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+            </button>
+            {inspectorUrl && (
+              <a
+                href={inspectorUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-3.5 text-[11px] text-emerald-400 hover:underline truncate"
+              >
+                Inspector ready — click if tab blocked
+              </a>
+            )}
+            {inspectorError && (
+              <div className="px-3.5 text-[11px] text-rose-400">{inspectorError}</div>
+            )}
+          </div>
         </nav>
 
         <div className="p-3 border-t border-slate-800/80">
@@ -155,7 +195,7 @@ export function App() {
             <Menu className="w-5 h-5" />
           </button>
           <div className="text-xs text-slate-400">
-            MCP:{' '}
+            Status:{' '}
             <span className="text-emerald-400 font-medium">
               {mcpStatus?.connection.state || 'connecting'}
             </span>{' '}
@@ -195,13 +235,9 @@ export function App() {
               {activeTab === 'planner' && (
                 <PlannerPage onTripSaved={refreshData} onMcpActivity={refreshData} />
               )}
-              {activeTab === 'mcp' && (
-                <McpDashboardPage mcpStatus={mcpStatus} onRefresh={refreshData} />
-              )}
               {activeTab === 'saved' && (
                 <SavedTripsPage trips={savedTrips} onRefresh={refreshData} />
               )}
-              {activeTab === 'about' && <AboutPage />}
             </motion.div>
           </AnimatePresence>
         </main>

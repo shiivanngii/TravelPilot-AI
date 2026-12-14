@@ -22,6 +22,7 @@ import {
   verifySessionToken,
 } from '../middleware/auth.js';
 import { mcpClientService } from '../mcp/mcp-client.js';
+import { launchMcpInspector } from '../mcp/inspector-manager.js';
 import { GeminiConfigError, runTravelAgent } from '../ai/gemini-agent.js';
 
 export const apiRouter = Router();
@@ -191,11 +192,43 @@ apiRouter.post('/plan', async (req: AuthenticatedRequest, res) => {
       .filter(Boolean)
       .join(' ');
 
-    const result = await runTravelAgent({
-      message: prompt,
-      ownerId: req.ownerId,
-    });
-    return res.json(result);
+    try {
+      const result = await runTravelAgent({
+        message: prompt,
+        ownerId: req.ownerId,
+      });
+      return res.json(result);
+    } catch (err) {
+      if (
+        err instanceof GeminiConfigError &&
+        (err.code === 'QUOTA_EXCEEDED' || err.code === 'MISSING_KEY' || err.code === 'GEMINI_ERROR')
+      ) {
+        const trace = await mcpClientService.callTool(
+          'create_travel_itinerary',
+          {
+            destination: input.destination,
+            countryCode: input.countryCode,
+            startDate: input.startDate,
+            days: input.days,
+            travelers: input.travelers,
+            budget: input.budget,
+            currency: input.currency,
+            travelStyle: input.travelStyle,
+            interests: input.interests,
+          },
+          req.ownerId
+        );
+        return res.json({
+          reply: `Generated directly via TravelPilot MCP Server (create_travel_itinerary) because Gemini was unavailable (${err.message}).`,
+          model: `${config.geminiModel} (MCP direct fallback)`,
+          toolTraces: [trace],
+          itinerary: trace.status === 'success' ? trace.result : null,
+          destination: null,
+          weather: null,
+        });
+      }
+      throw err;
+    }
   } catch (err) {
     return handleError(res, err);
   }
@@ -217,6 +250,15 @@ apiRouter.get('/mcp/status', async (_req, res) => {
       geminiConfigured: Boolean(config.geminiApiKey),
       geminiModel: config.geminiModel,
     });
+  } catch (err) {
+    handleError(res, err);
+  }
+});
+
+apiRouter.post('/mcp/inspector/launch', async (_req, res) => {
+  try {
+    const url = await launchMcpInspector();
+    res.json({ running: true, url });
   } catch (err) {
     handleError(res, err);
   }

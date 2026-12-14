@@ -1,0 +1,546 @@
+[
+  {
+    "id": 1260607,
+    "name": "Panjim",
+    "aliases": ["goa", "panaji", "goa, india", "panjim"],
+    "country": "India",
+    "countryCode": "IN",
+    "region": "Goa",
+    "latitude": 15.49574,
+    "longitude": 73.82624,
+    "timezone": "Asia/Kolkata",
+    "population": 70991,
+    "nearbyPlaces": [
+      {
+        "pageId": 100101,
+        "name": "Miramar Beach",
+        "latitude": 15.4819,
+        "longitude": 73.8075,
+        "distanceMeters": 2530,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Miramar,_Goa"
+      },
+      {
+        "pageId": 100102,
+        "name": "Fontainhas Latin Quarter",
+        "latitude": 15.4978,
+        "longitude": 73.8312,
+        "distanceMeters": 580,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fontainhas"
+      },
+      {
+        "pageId": 100103,
+        "name": "Basilica of Bom Jesus",
+        "latitude": 15.5009,
+        "longitude": 73.9116,
+        "distanceMeters": 9180,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus"
+      },
+      {
+        "pageId": 100104,
+        "name": "Fort Aguada",
+        "latitude": 15.4924,
+        "longitude": 73.7736,
+        "distanceMeters": 5660,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fort_Aguada"
+      },
+      {
+        "pageId": 100105,
+        "name": "Dona Paula Jetty",
+        "latitude": 15.4526,
+        "longitude": 73.8017,
+        "distanceMeters": 5460,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dona_Paula"
+      },
+      {
+        "pageId": 100106,
+        "name": "Goa State Museum",
+        "latitude": 15.4926,
+        "longitude": 73.8342,
+        "distanceMeters": 920,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Goa_State_Museum"
+      }
+    ]
+  },
+  {
+    "id": 1269515,
+    "name": "Jaipur",
+    "aliases": ["jaipur", "pink city"],
+    "country": "India",
+    "countryCode": "IN",
+    "region": "Rajasthan",
+    "latitude": 26.91962,
+    "longitude": 75.78781,
+    "timezone": "Asia/Kolkata",
+    "population": 2711758,
+    "nearbyPlaces": [
+      {
+        "pageId": 100201,
+        "name": "Hawa Mahal",
+        "latitude": 26.9239,
+        "longitude": 75.8267,
+        "distanceMeters": 3880,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+      },
+      {
+        "pageId": 100202,
+        "name": "City Palace, Jaipur",
+        "latitude": 26.9258,
+        "longitude": 75.8237,
+        "distanceMeters": 3620,
+        "sourceUrl": "https://en.wikipedia.org/wiki/City_Palace,_Jaipur"
+      },
+      {
+        "pageId": 100203,
+        "name": "Jantar Mantar, Jaipur",
+        "latitude": 26.9248,
+        "longitude": 75.8246,
+        "distanceMeters": 3690,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur"
+      },
+      {
+        "pageId": 100204,
+        "name": "Amber Fort",
+        "latitude": 26.9855,
+        "longitude": 75.8513,
+        "distanceMeters": 9640,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Amber_Fort"
+      },
+      {
+        "pageId": 100205,
+        "name": "Albert Hall Museum",
+        "latitude": 26.9116,
+        "longitude": 75.8194,
+        "distanceMeters": 3250,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Albert_Hall_Museum"
+      }
+    ]
+  },
+  {
+    "id": 1263968,
+    "name": "Manali",
+    "aliases": ["manali"],
+    "country": "India",
+    "countryCode": "IN",
+    "region": "Himachal Pradesh",
+    "latitude": 32.2396,
+    "longitude": 77.1887,
+    "timezone": "Asia/Kolkata",
+    "population": 8096,
+    "nearbyPlaces": [
+      {
+        "pageId": 100301,
+        "name": "Hidimba Devi Temple",
+        "latitude": 32.2484,
+        "longitude": 77.1806,
+        "distanceMeters": 1240,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple"
+      },
+      {
+        "pageId": 100302,
+        "name": "Vashisht Hot Water Springs",
+        "latitude": 32.2654,
+        "longitude": 77.1869,
+        "distanceMeters": 2870,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vashisht,_Himachal_Pradesh"
+      },
+      {
+        "pageId": 100303,
+        "name": "Solang Valley",
+        "latitude": 32.3161,
+        "longitude": 77.1573,
+        "distanceMeters": 8990,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Solang_Valley"
+      },
+      {
+        "pageId": 100304,
+        "name": "Museum of Himachal Culture & Folk Art",
+        "latitude": 32.2489,
+        "longitude": 77.1812,
+        "distanceMeters": 1250,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Manali,_Himachal_Pradesh"
+      }
+    ]
+  },
+  {
+    "id": 1850147,
+    "name": "Tokyo",
+    "aliases": ["tokyo"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "Tokyo",
+    "latitude": 35.6895,
+    "longitude": 139.69171,
+    "timezone": "Asia/Tokyo",
+    "population": 9733276,
+    "nearbyPlaces": [
+      {
+        "pageId": 100401,
+        "name": "Meiji Jingu Shrine",
+        "latitude": 35.6764,
+        "longitude": 139.6993,
+        "distanceMeters": 1610,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Meiji_Shrine"
+      },
+      {
+        "pageId": 100402,
+        "name": "Tokyo Imperial Palace",
+        "latitude": 35.6852,
+        "longitude": 139.7528,
+        "distanceMeters": 5540,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace"
+      },
+      {
+        "pageId": 100403,
+        "name": "Senso-ji Temple",
+        "latitude": 35.7148,
+        "longitude": 139.7967,
+        "distanceMeters": 9890,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji"
+      },
+      {
+        "pageId": 100404,
+        "name": "Tokyo National Museum",
+        "latitude": 35.7188,
+        "longitude": 139.7765,
+        "distanceMeters": 8320,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tokyo_National_Museum"
+      },
+      {
+        "pageId": 100405,
+        "name": "Shibuya Crossing",
+        "latitude": 35.6595,
+        "longitude": 139.7004,
+        "distanceMeters": 3430,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shibuya_Crossing"
+      }
+    ]
+  },
+  {
+    "id": 1857910,
+    "name": "Kyoto",
+    "aliases": ["kyoto"],
+    "country": "Japan",
+    "countryCode": "JP",
+    "region": "Kyoto",
+    "latitude": 35.02107,
+    "longitude": 135.75385,
+    "timezone": "Asia/Tokyo",
+    "population": 1463723,
+    "nearbyPlaces": [
+      {
+        "pageId": 100501,
+        "name": "Kiyomizu-dera",
+        "latitude": 34.9949,
+        "longitude": 135.785,
+        "distanceMeters": 4060,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kiyomizu-dera"
+      },
+      {
+        "pageId": 100502,
+        "name": "Fushimi Inari-taisha",
+        "latitude": 34.9671,
+        "longitude": 135.7727,
+        "distanceMeters": 6240,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha"
+      },
+      {
+        "pageId": 100503,
+        "name": "Kinkaku-ji",
+        "latitude": 35.0394,
+        "longitude": 135.7292,
+        "distanceMeters": 3030,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kinkaku-ji"
+      },
+      {
+        "pageId": 100504,
+        "name": "Nijo Castle",
+        "latitude": 35.0142,
+        "longitude": 135.7482,
+        "distanceMeters": 920,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nij%C5%8D_Castle"
+      },
+      {
+        "pageId": 100505,
+        "name": "Kyoto National Museum",
+        "latitude": 34.9899,
+        "longitude": 135.7731,
+        "distanceMeters": 3880,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kyoto_National_Museum"
+      }
+    ]
+  },
+  {
+    "id": 2988507,
+    "name": "Paris",
+    "aliases": ["paris"],
+    "country": "France",
+    "countryCode": "FR",
+    "region": "Île-de-France",
+    "latitude": 48.85341,
+    "longitude": 2.3488,
+    "timezone": "Europe/Paris",
+    "population": 2138551,
+    "nearbyPlaces": [
+      {
+        "pageId": 100601,
+        "name": "Louvre Museum",
+        "latitude": 48.8606,
+        "longitude": 2.3376,
+        "distanceMeters": 1140,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Louvre"
+      },
+      {
+        "pageId": 100602,
+        "name": "Notre-Dame de Paris",
+        "latitude": 48.853,
+        "longitude": 2.3499,
+        "distanceMeters": 95,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+      },
+      {
+        "pageId": 100603,
+        "name": "Eiffel Tower",
+        "latitude": 48.8584,
+        "longitude": 2.2945,
+        "distanceMeters": 4010,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+      },
+      {
+        "pageId": 100604,
+        "name": "Musée d'Orsay",
+        "latitude": 48.86,
+        "longitude": 2.3266,
+        "distanceMeters": 1780,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Orsay"
+      },
+      {
+        "pageId": 100605,
+        "name": "Sainte-Chapelle",
+        "latitude": 48.8554,
+        "longitude": 2.345,
+        "distanceMeters": 355,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sainte-Chapelle"
+      }
+    ]
+  },
+  {
+    "id": 2643743,
+    "name": "London",
+    "aliases": ["london"],
+    "country": "United Kingdom",
+    "countryCode": "GB",
+    "region": "England",
+    "latitude": 51.50853,
+    "longitude": -0.12574,
+    "timezone": "Europe/London",
+    "population": 7556900,
+    "nearbyPlaces": [
+      {
+        "pageId": 100701,
+        "name": "British Museum",
+        "latitude": 51.5194,
+        "longitude": -0.127,
+        "distanceMeters": 1210,
+        "sourceUrl": "https://en.wikipedia.org/wiki/British_Museum"
+      },
+      {
+        "pageId": 100702,
+        "name": "Tower of London",
+        "latitude": 51.5081,
+        "longitude": -0.0759,
+        "distanceMeters": 3450,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tower_of_London"
+      },
+      {
+        "pageId": 100703,
+        "name": "National Gallery",
+        "latitude": 51.5089,
+        "longitude": -0.1283,
+        "distanceMeters": 180,
+        "sourceUrl": "https://en.wikipedia.org/wiki/National_Gallery"
+      },
+      {
+        "pageId": 100704,
+        "name": "Westminster Abbey",
+        "latitude": 51.4993,
+        "longitude": -0.1273,
+        "distanceMeters": 1030,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Westminster_Abbey"
+      }
+    ]
+  },
+  {
+    "id": 5128581,
+    "name": "New York",
+    "aliases": ["new york", "new york city", "nyc"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "New York",
+    "latitude": 40.71427,
+    "longitude": -74.00597,
+    "timezone": "America/New_York",
+    "population": 8175133,
+    "nearbyPlaces": [
+      {
+        "pageId": 100801,
+        "name": "Metropolitan Museum of Art",
+        "latitude": 40.7794,
+        "longitude": -73.9632,
+        "distanceMeters": 8080,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Metropolitan_Museum_of_Art"
+      },
+      {
+        "pageId": 100802,
+        "name": "One World Trade Center",
+        "latitude": 40.7127,
+        "longitude": -74.0134,
+        "distanceMeters": 650,
+        "sourceUrl": "https://en.wikipedia.org/wiki/One_World_Trade_Center"
+      },
+      {
+        "pageId": 100803,
+        "name": "Brooklyn Bridge",
+        "latitude": 40.7061,
+        "longitude": -73.9969,
+        "distanceMeters": 1190,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+      },
+      {
+        "pageId": 100804,
+        "name": "Central Park",
+        "latitude": 40.7829,
+        "longitude": -73.9654,
+        "distanceMeters": 8360,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Central_Park"
+      }
+    ]
+  },
+  {
+    "id": 292223,
+    "name": "Dubai",
+    "aliases": ["dubai"],
+    "country": "United Arab Emirates",
+    "countryCode": "AE",
+    "region": "Dubai",
+    "latitude": 25.07725,
+    "longitude": 55.30927,
+    "timezone": "Asia/Dubai",
+    "population": 2921376,
+    "nearbyPlaces": [
+      {
+        "pageId": 100901,
+        "name": "Burj Khalifa",
+        "latitude": 25.1972,
+        "longitude": 55.2744,
+        "distanceMeters": 13700,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+      },
+      {
+        "pageId": 100902,
+        "name": "Dubai Museum",
+        "latitude": 25.2631,
+        "longitude": 55.2972,
+        "distanceMeters": 20700,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dubai_Museum"
+      },
+      {
+        "pageId": 100903,
+        "name": "Museum of the Future",
+        "latitude": 25.2192,
+        "longitude": 55.2819,
+        "distanceMeters": 16000,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Museum_of_the_Future"
+      }
+    ]
+  },
+  {
+    "id": 1645528,
+    "name": "Denpasar",
+    "aliases": ["bali", "denpasar"],
+    "country": "Indonesia",
+    "countryCode": "ID",
+    "region": "Bali",
+    "latitude": -8.65,
+    "longitude": 115.21667,
+    "timezone": "Asia/Makassar",
+    "population": 834881,
+    "nearbyPlaces": [
+      {
+        "pageId": 101001,
+        "name": "Bajra Sandhi Monument",
+        "latitude": -8.6717,
+        "longitude": 115.2339,
+        "distanceMeters": 3070,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bajra_Sandhi_Monument"
+      },
+      {
+        "pageId": 101002,
+        "name": "Bali Museum",
+        "latitude": -8.6563,
+        "longitude": 115.2186,
+        "distanceMeters": 730,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bali_Museum"
+      },
+      {
+        "pageId": 101003,
+        "name": "Sanur Beach",
+        "latitude": -8.6939,
+        "longitude": 115.2625,
+        "distanceMeters": 7020,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sanur,_Bali"
+      }
+    ]
+  },
+  {
+    "id": 4250542,
+    "name": "Springfield",
+    "aliases": ["springfield"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "Illinois",
+    "latitude": 39.80172,
+    "longitude": -89.64371,
+    "timezone": "America/Chicago",
+    "population": 116565,
+    "nearbyPlaces": [
+      {
+        "pageId": 101101,
+        "name": "Abraham Lincoln Presidential Library and Museum",
+        "latitude": 39.8034,
+        "longitude": -89.647,
+        "distanceMeters": 340,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abraham_Lincoln_Presidential_Library_and_Museum"
+      },
+      {
+        "pageId": 101102,
+        "name": "Illinois State Capitol",
+        "latitude": 39.7983,
+        "longitude": -89.6549,
+        "distanceMeters": 1030,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Illinois_State_Capitol"
+      }
+    ]
+  },
+  {
+    "id": 4409896,
+    "name": "Springfield",
+    "aliases": ["springfield"],
+    "country": "United States",
+    "countryCode": "US",
+    "region": "Missouri",
+    "latitude": 37.21533,
+    "longitude": -93.29824,
+    "timezone": "America/Chicago",
+    "population": 166810,
+    "nearbyPlaces": [
+      {
+        "pageId": 101201,
+        "name": "Wonders of Wildlife National Museum & Aquarium",
+        "latitude": 37.1811,
+        "longitude": -93.2966,
+        "distanceMeters": 3810,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Wonders_of_Wildlife_National_Museum_%26_Aquarium"
+      }
+    ]
+  }
+]

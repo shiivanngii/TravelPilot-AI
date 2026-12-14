@@ -73,6 +73,11 @@ export const api = {
 
   mcpStatus: () => request<McpStatusPayload>('/api/mcp/status'),
 
+  launchInspector: () =>
+    request<{ running: boolean; url: string }>('/api/mcp/inspector/launch', {
+      method: 'POST',
+    }),
+
   mcpCall: (toolName: string, args: Record<string, unknown>) =>
     request<ToolCallTrace>('/api/mcp/call', {
       method: 'POST',

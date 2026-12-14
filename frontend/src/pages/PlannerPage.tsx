@@ -73,7 +73,7 @@ export const PlannerPage: React.FC<PlannerPageProps> = ({ onTripSaved, onMcpActi
           <h2 className="text-lg font-bold text-white">Structured Trip Planner</h2>
         </div>
         <p className="text-xs text-slate-400 mb-5">
-          Routes your trip parameters through Gemini AI function calling and the TravelPilot MCP Server.
+          Generate a personalized day-by-day itinerary with weather advisories and budget breakdown.
         </p>
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -185,7 +185,7 @@ export const PlannerPage: React.FC<PlannerPageProps> = ({ onTripSaved, onMcpActi
               className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
-              {loading ? 'Generating via Gemini + MCP...' : 'Generate Trip'}
+              {loading ? 'Generating Trip...' : 'Generate Trip'}
             </button>
           </div>
         </form>
@@ -204,7 +204,7 @@ export const PlannerPage: React.FC<PlannerPageProps> = ({ onTripSaved, onMcpActi
           {traces.length > 0 && (
             <details className="mt-3 text-xs text-slate-400">
               <summary className="cursor-pointer text-teal-400">
-                MCP Execution Trace ({traces.length} tool call(s))
+                Activity Trace ({traces.length} tool call(s))
               </summary>
               <pre className="mt-2 p-3 rounded-xl bg-slate-950 overflow-x-auto">
                 {JSON.stringify(traces, null, 2)}

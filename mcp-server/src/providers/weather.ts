@@ -1,4 +1,9 @@
-import { fetchAllowlistedJson } from './http.js';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WEATHER_JSON_PATH = path.resolve(__dirname, '../../data/weather.json');
 
 export interface DailyWeatherForecast {
   date: string;
@@ -26,16 +31,24 @@ export interface WeatherResult {
   retrievedAt: string;
 }
 
-interface OpenMeteoForecastResponse {
-  timezone?: string;
-  daily?: {
-    time: string[];
-    weather_code: number[];
-    temperature_2m_max: number[];
-    temperature_2m_min: number[];
-    precipitation_probability_max?: Array<number | null>;
-    wind_speed_10m_max: number[];
-  };
+interface WeatherPatternDay {
+  minTempC: number;
+  maxTempC: number;
+  rainProbabilityPercent: number | null;
+  weatherCode: number;
+  windSpeedMaxKmh: number;
+}
+
+interface WeatherJsonFile {
+  profiles: Array<{
+    destinationId: number;
+    name: string;
+    latitude: number;
+    longitude: number;
+    timezone: string;
+    pattern: WeatherPatternDay[];
+  }>;
+  defaultPattern: WeatherPatternDay[];
 }
 
 function describeWmoCode(code: number): string {
@@ -92,6 +105,16 @@ function classifyActivity(
   };
 }
 
+function enumerateDates(startDate: string, endDate: string): string[] {
+  const dates: string[] = [];
+  const start = new Date(`${startDate}T00:00:00Z`);
+  const end = new Date(`${endDate}T00:00:00Z`);
+  for (let d = new Date(start); d <= end && dates.length < 16; d.setUTCDate(d.getUTCDate() + 1)) {
+    dates.push(d.toISOString().slice(0, 10));
+  }
+  return dates;
+}
+
 export async function getWeatherForecast(
   latitude: number,
   longitude: number,
@@ -104,7 +127,7 @@ export async function getWeatherForecast(
   const maxForecastDate = maxDateObj.toISOString().slice(0, 10);
 
   const retrievedAt = now.toISOString();
-  const baseUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=auto`;
+  const sourceUrl = 'local://mcp-server/data/weather.json';
 
   if (endDate < todayUtc || startDate > maxForecastDate) {
     return {
@@ -115,40 +138,50 @@ export async function getWeatherForecast(
       startDate,
       endDate,
       daily: [],
-      unavailableReason: `Requested dates (${startDate} to ${endDate}) fall outside Open-Meteo's supported 16-day forecast window (${todayUtc} to ${maxForecastDate}).`,
-      source: 'Open-Meteo Forecast API',
-      sourceUrl: baseUrl,
+      unavailableReason: `Requested dates (${startDate} to ${endDate}) fall outside the supported 16-day forecast window (${todayUtc} to ${maxForecastDate}).`,
+      source: 'Local Weather JSON Dataset',
+      sourceUrl,
       retrievedAt,
     };
   }
 
+  const raw = await fs.readFile(WEATHER_JSON_PATH, 'utf8');
+  const weatherData = JSON.parse(raw) as WeatherJsonFile;
+
+  let matchedProfile = weatherData.profiles[0];
+  let bestScore = Infinity;
+  for (const profile of weatherData.profiles) {
+    const score = Math.hypot(profile.latitude - latitude, profile.longitude - longitude);
+    if (score < bestScore) {
+      bestScore = score;
+      matchedProfile = profile;
+    }
+  }
+
+  const useProfile = bestScore < 1.5 && matchedProfile;
+  const pattern = useProfile ? matchedProfile.pattern : weatherData.defaultPattern;
+  const timezone = useProfile ? matchedProfile.timezone : 'UTC';
+
   const clampedStart = startDate < todayUtc ? todayUtc : startDate;
   const clampedEnd = endDate > maxForecastDate ? maxForecastDate : endDate;
+  const dates = enumerateDates(clampedStart, clampedEnd);
 
-  const url = `${baseUrl}&start_date=${clampedStart}&end_date=${clampedEnd}`;
-  const data = await fetchAllowlistedJson<OpenMeteoForecastResponse>(url, {
-    provider: 'Open-Meteo Forecast API',
-    timeoutMs: 8000,
-    retries: 1,
-  });
-
-  const times = data.daily?.time ?? [];
-  const daily: DailyWeatherForecast[] = times.map((date, idx) => {
-    const code = data.daily!.weather_code[idx] ?? 0;
-    const minTempC = data.daily!.temperature_2m_min[idx] ?? 0;
-    const maxTempC = data.daily!.temperature_2m_max[idx] ?? 0;
-    const rainProb = data.daily!.precipitation_probability_max?.[idx] ?? null;
-    const windSpeedMaxKmh = data.daily!.wind_speed_10m_max[idx] ?? 0;
-    const { type, advisory } = classifyActivity(code, rainProb, windSpeedMaxKmh, maxTempC);
-
+  const daily: DailyWeatherForecast[] = dates.map((date, idx) => {
+    const p = pattern[idx % pattern.length];
+    const { type, advisory } = classifyActivity(
+      p.weatherCode,
+      p.rainProbabilityPercent,
+      p.windSpeedMaxKmh,
+      p.maxTempC
+    );
     return {
       date,
-      minTempC,
-      maxTempC,
-      rainProbabilityPercent: rainProb,
-      weatherCode: code,
-      condition: describeWmoCode(code),
-      windSpeedMaxKmh,
+      minTempC: p.minTempC,
+      maxTempC: p.maxTempC,
+      rainProbabilityPercent: p.rainProbabilityPercent,
+      weatherCode: p.weatherCode,
+      condition: describeWmoCode(p.weatherCode),
+      windSpeedMaxKmh: p.windSpeedMaxKmh,
       recommendedActivityType: type,
       advisory,
     };
@@ -160,15 +193,15 @@ export async function getWeatherForecast(
     forecastStatus: daily.length === 0 ? 'unavailable' : isPartial ? 'partial' : 'available',
     latitude,
     longitude,
-    timezone: data.timezone ?? 'UTC',
+    timezone,
     startDate,
     endDate,
     daily,
     unavailableReason: isPartial
-      ? `Only dates between ${clampedStart} and ${clampedEnd} are within Open-Meteo's 16-day forecast horizon.`
+      ? `Only dates between ${clampedStart} and ${clampedEnd} are within the 16-day forecast horizon.`
       : undefined,
-    source: 'Open-Meteo Forecast API',
-    sourceUrl: url,
+    source: 'Local Weather JSON Dataset',
+    sourceUrl,
     retrievedAt,
   };
 }

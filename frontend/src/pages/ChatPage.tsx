@@ -78,7 +78,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
           <Bot className="w-5 h-5 text-emerald-400" />
           <div>
             <h2 className="text-sm font-bold text-white">AI Travel Chat</h2>
-            <p className="text-xs text-slate-400">Gemini Function Calling + Stdio MCP Tools</p>
+            <p className="text-xs text-slate-400">Ask for destinations, weather forecasts, or custom itineraries</p>
           </div>
         </div>
         <button
@@ -133,7 +133,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
                   <details className="mt-3 pt-2 border-t border-slate-800 text-xs text-slate-400">
                     <summary className="cursor-pointer text-teal-400 inline-flex items-center gap-1">
                       <ChevronDown className="w-3.5 h-3.5" />
-                      MCP Execution Trace ({msg.toolTraces.length} call{msg.toolTraces.length > 1 ? 's' : ''})
+                      Activity Trace ({msg.toolTraces.length} call{msg.toolTraces.length > 1 ? 's' : ''})
                     </summary>
                     <pre className="mt-2 p-3 rounded-xl bg-slate-950 overflow-x-auto text-[11px]">
                       {JSON.stringify(msg.toolTraces, null, 2)}
@@ -158,7 +158,7 @@ export const ChatPage: React.FC<ChatPageProps> = ({
 
         {loading && (
           <div className="flex items-center gap-2 text-xs text-emerald-400">
-            <Bot className="w-4 h-4 animate-pulse" /> Thinking &amp; invoking MCP tools...
+            <Bot className="w-4 h-4 animate-pulse" /> Planning your trip...
           </div>
         )}
 

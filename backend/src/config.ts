@@ -12,7 +12,7 @@ export const config = {
   frontendPort: Number(process.env.FRONTEND_PORT || 5173),
   appApiKey: process.env.APP_API_KEY || '',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   databasePath: path.resolve(ROOT_DIR, process.env.DATABASE_PATH || './data/travelpilot.db'),
   nodeEnv: process.env.NODE_ENV || 'development',
   mcpServerEntry: path.join(ROOT_DIR, 'mcp-server', 'dist', 'index.js'),

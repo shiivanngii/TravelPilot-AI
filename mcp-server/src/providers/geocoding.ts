@@ -1,4 +1,9 @@
-import { fetchAllowlistedJson } from './http.js';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DESTINATIONS_JSON_PATH = path.resolve(__dirname, '../../data/destinations.json');
 
 export interface GeocodingCandidate {
   id: number;
@@ -13,17 +18,24 @@ export interface GeocodingCandidate {
   sourceUrl: string;
 }
 
-interface OpenMeteoGeocodingResponse {
-  results?: Array<{
-    id: number;
+export interface LocalDestinationRecord {
+  id: number;
+  name: string;
+  aliases?: string[];
+  country: string;
+  countryCode: string;
+  region: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  population?: number;
+  nearbyPlaces: Array<{
+    pageId: number;
     name: string;
     latitude: number;
     longitude: number;
-    country?: string;
-    country_code?: string;
-    admin1?: string;
-    timezone?: string;
-    population?: number;
+    distanceMeters: number;
+    sourceUrl: string;
   }>;
 }
 
@@ -36,43 +48,80 @@ export interface GeocodingSearchResult {
   retrievedAt: string;
 }
 
+export async function loadLocalDestinations(): Promise<LocalDestinationRecord[]> {
+  const raw = await fs.readFile(DESTINATIONS_JSON_PATH, 'utf8');
+  return JSON.parse(raw) as LocalDestinationRecord[];
+}
+
+function normalizeDestinationQuery(
+  destination: string,
+  countryCode?: string
+): { queryName: string; effectiveCountryCode?: string } {
+  const trimmed = destination.trim();
+  let queryName = trimmed;
+  let effectiveCountryCode = countryCode?.trim().toUpperCase() || undefined;
+
+  if (!effectiveCountryCode) {
+    const commaMatch = trimmed.match(/^(.+?),\s*([A-Za-z]{2})$/);
+    if (commaMatch) {
+      queryName = commaMatch[1].trim();
+      effectiveCountryCode = commaMatch[2].toUpperCase();
+    }
+  }
+
+  return { queryName, effectiveCountryCode };
+}
+
 export async function searchGeocoding(
   destination: string,
   countryCode?: string
 ): Promise<GeocodingSearchResult> {
-  const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
-  url.searchParams.set('name', destination);
-  url.searchParams.set('count', '8');
-  url.searchParams.set('language', 'en');
-  url.searchParams.set('format', 'json');
-  if (countryCode) {
-    url.searchParams.set('countryCode', countryCode.toUpperCase());
-  }
+  const { queryName, effectiveCountryCode } = normalizeDestinationQuery(destination, countryCode);
+  const needle = queryName.toLowerCase();
+  const records = await loadLocalDestinations();
 
-  const data = await fetchAllowlistedJson<OpenMeteoGeocodingResponse>(url.toString(), {
-    provider: 'Open-Meteo Geocoding API',
-    timeoutMs: 8000,
-    retries: 1,
+  const matches = records.filter((rec) => {
+    if (effectiveCountryCode && rec.countryCode.toUpperCase() !== effectiveCountryCode) {
+      return false;
+    }
+    const nameLower = rec.name.toLowerCase();
+    const regionLower = rec.region.toLowerCase();
+    const aliases = (rec.aliases ?? []).map((a) => a.toLowerCase());
+    return (
+      nameLower === needle ||
+      regionLower === needle ||
+      aliases.includes(needle) ||
+      nameLower.includes(needle) ||
+      regionLower.includes(needle) ||
+      aliases.some((a) => a.includes(needle))
+    );
   });
 
-  const rawResults = data.results ?? [];
-  const filtered = countryCode
-    ? rawResults.filter(
-        (r) => (r.country_code ?? '').toUpperCase() === countryCode.toUpperCase()
-      )
-    : rawResults;
+  // Sort exact/alias matches before partial substring matches
+  matches.sort((a, b) => {
+    const aExact =
+      a.name.toLowerCase() === needle ||
+      a.region.toLowerCase() === needle ||
+      (a.aliases ?? []).some((x) => x.toLowerCase() === needle);
+    const bExact =
+      b.name.toLowerCase() === needle ||
+      b.region.toLowerCase() === needle ||
+      (b.aliases ?? []).some((x) => x.toLowerCase() === needle);
+    if (aExact !== bExact) return aExact ? -1 : 1;
+    return (b.population ?? 0) - (a.population ?? 0);
+  });
 
-  const candidates: GeocodingCandidate[] = filtered.map((r) => ({
+  const candidates: GeocodingCandidate[] = matches.map((r) => ({
     id: r.id,
     name: r.name,
-    country: r.country ?? 'Unknown',
-    countryCode: r.country_code ?? '',
-    region: r.admin1 ?? r.country ?? 'Unknown',
+    country: r.country,
+    countryCode: r.countryCode,
+    region: r.region,
     latitude: r.latitude,
     longitude: r.longitude,
-    timezone: r.timezone ?? 'UTC',
+    timezone: r.timezone,
     population: r.population,
-    sourceUrl: `https://open-meteo.com/en/docs/geocoding-api`,
+    sourceUrl: 'local://mcp-server/data/destinations.json',
   }));
 
   const retrievedAt = new Date().toISOString();
@@ -82,15 +131,13 @@ export async function searchGeocoding(
       query: destination,
       ambiguous: false,
       candidates: [],
-      sourceUrl: url.toString(),
+      sourceUrl: 'local://mcp-server/data/destinations.json',
       retrievedAt,
     };
   }
 
-  // Detect ambiguity: if multiple distinct places exist across different countries/regions
-  // without countryCode disambiguation and top candidate is not overwhelmingly dominant.
   let ambiguous = false;
-  if (!countryCode && candidates.length > 1) {
+  if (!effectiveCountryCode && candidates.length > 1) {
     const top = candidates[0];
     const second = candidates[1];
     const topPop = top.population ?? 0;
@@ -107,7 +154,7 @@ export async function searchGeocoding(
     ambiguous,
     selected: ambiguous ? undefined : candidates[0],
     candidates,
-    sourceUrl: url.toString(),
+    sourceUrl: 'local://mcp-server/data/destinations.json',
     retrievedAt,
   };
 }

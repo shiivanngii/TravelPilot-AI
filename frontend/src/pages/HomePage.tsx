@@ -65,14 +65,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-3">
-              <Sparkles className="w-3.5 h-3.5" /> Model Context Protocol + Gemini AI
+              <Sparkles className="w-3.5 h-3.5" /> Smart Travel Assistant
             </span>
             <h1 className="text-2xl md:text-3xl font-bold text-white">
               Welcome to TravelPilot AI
             </h1>
             <p className="text-slate-300 text-sm mt-1.5 max-w-2xl">
-              Generate weather-aware, budget-conscious itineraries grounded in real Open-Meteo and
-              Wikipedia GeoSearch APIs through a genuine stdio MCP Server.
+              Generate weather-aware, budget-conscious itineraries with destination insights and daily
+              forecasts.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
@@ -96,7 +96,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>MCP Server Status</span>
+            <span>Engine Status</span>
             <Terminal className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="flex items-center gap-2 mt-1">
@@ -114,7 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-400 mb-1">
-            <span>MCP Tool Executions</span>
+            <span>Tool Executions</span>
             <Activity className="w-4 h-4 text-teal-400" />
           </div>
           <div className="text-2xl font-bold text-white mt-1">
@@ -143,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {mcpStatus?.geminiConfigured ? 'Configured' : 'Key Not Set'}
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Model: {mcpStatus?.geminiModel || 'gemini-2.5-flash'}
+            Model: {mcpStatus?.geminiModel || 'gemini-3.5-flash-lite'}
           </p>
         </div>
       </div>
@@ -151,11 +151,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Live Destination Search via MCP */}
       <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6">
         <h2 className="text-base font-semibold text-white mb-1">
-          Quick Destination Search (Direct MCP Tool Call)
+          Quick Destination Search
         </h2>
         <p className="text-xs text-slate-400 mb-4">
-          Invokes <code className="text-emerald-400">search_destination</code> over stdio MCP to resolve
-          coordinates and nearby Wikipedia-documented places.
+          Search any destination to explore coordinates, timezone, and nearby places.
         </p>
 
         <form onSubmit={handleSearch} className="flex gap-2">
